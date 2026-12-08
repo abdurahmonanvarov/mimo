@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { LOCALES, type Locale } from "@mimo/shared";
 import { isLocale } from "@/lib/i18n";
-// @ts-ignore Next.js processes this stylesheet import at build time.
 import "../globals.css";
 
 export const metadata: Metadata = {
