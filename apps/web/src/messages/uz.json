@@ -1,0 +1,393 @@
+{
+  "brand": {
+    "name": "MIMO",
+    "tagline": "Make Moments Matter"
+  },
+  "home": {
+    "title": "Har bir lahza muhim",
+    "subtitle": "Tabriklar, xotiralar va sovg'alarni bir joyda yarating, ulashing va yetkazing.",
+    "cta": "Boshlash",
+    "status": "Loyiha holati",
+    "statusNote": "Milestone 0: asos tayyor. Quyidagi modullar keyingi bosqichlarda ishga tushiriladi.",
+    "login": "Kirish"
+  },
+  "modules": {
+    "moments": {
+      "name": "MIMO Moments",
+      "desc": "Shaxsiy bayram sahifalari: matn, foto, video, mavzu."
+    },
+    "together": {
+      "name": "MIMO Together",
+      "desc": "Bir kishiga ko'pchilik birgalikda tabrik yozadi."
+    },
+    "chat": {
+      "name": "MIMO Chat",
+      "desc": "Shaxsiy yoki guruh chat, tabrik lentasidan alohida."
+    },
+    "qr": {
+      "name": "MIMO QR",
+      "desc": "Xavfsiz QR havolalar: ochiq, parolli, taklif bilan, shaxsiy."
+    },
+    "shop": {
+      "name": "MIMO Shop",
+      "desc": "Gul, sovg'a qutilari, shirinliklar va boshqalar."
+    },
+    "partner": {
+      "name": "MIMO Partner",
+      "desc": "Do'konlar uchun mahsulot, buyurtma va yetkazish boshqaruvi."
+    },
+    "admin": {
+      "name": "MIMO Admin",
+      "desc": "Tasdiqlash, moderatsiya, hisobotlar va audit."
+    }
+  },
+  "common": {
+    "loading": "Yuklanmoqda…",
+    "error": "Xatolik yuz berdi",
+    "empty": "Hozircha hech narsa yo'q"
+  },
+  "pages": {
+    "login": {
+      "title": "Kirish",
+      "desc": "Email, telefon yoki Google orqali hisobingizga kiring.",
+      "milestone": "M1"
+    },
+    "register": {
+      "title": "Ro'yxatdan o'tish",
+      "desc": "Yangi hisob yarating va birinchi tabrigingizni tayyorlang.",
+      "milestone": "M1"
+    },
+    "forgotPassword": {
+      "title": "Parolni tiklash",
+      "desc": "Parolni email orqali tiklang.",
+      "milestone": "M1"
+    },
+    "dashboard": {
+      "title": "Shaxsiy kabinet",
+      "desc": "Sizning sahifalaringiz, tabriklaringiz va buyurtmalaringiz bir joyda.",
+      "milestone": "M1"
+    },
+    "profile": {
+      "title": "Profil",
+      "desc": "Shaxsiy ma'lumotlar: ism, rasm, til.",
+      "milestone": "M1"
+    },
+    "settings": {
+      "title": "Sozlamalar va maxfiylik",
+      "desc": "Maxfiylik, bildirishnomalar, hisobni o'chirish.",
+      "milestone": "M1"
+    },
+    "notifications": {
+      "title": "Bildirishnomalar",
+      "desc": "Yangi tabrik, xabar va buyurtma holatlari.",
+      "milestone": "M4"
+    },
+    "integrations": {
+      "title": "Integratsiyalar",
+      "desc": "Google Drive ulanishi (keyingi bosqichga qoldirilgan).",
+      "milestone": "Keyinroq"
+    },
+    "moments": {
+      "title": "Mening bayram sahifalarim",
+      "desc": "Tug'ilgan kun, to'y, yubiley va boshqa sahifalaringiz ro'yxati.",
+      "milestone": "M2"
+    },
+    "momentsNew": {
+      "title": "Yangi sahifa yaratish",
+      "desc": "Matn, mavzu va animatsiyani tanlab sahifa yarating.",
+      "milestone": "M2"
+    },
+    "momentView": {
+      "title": "Bayram sahifasi",
+      "desc": "Sahifani ko'rish va ulashish.",
+      "milestone": "M2"
+    },
+    "momentEdit": {
+      "title": "Sahifani tahrirlash",
+      "desc": "Matn, mavzu va sozlamalarni o'zgartirish.",
+      "milestone": "M2"
+    },
+    "momentMedia": {
+      "title": "Foto va video",
+      "desc": "Rasm va videolarni yuklash va boshqarish.",
+      "milestone": "M2"
+    },
+    "momentQr": {
+      "title": "QR kodlar",
+      "desc": "Xavfsiz QR havolalar yaratish, bekor qilish.",
+      "milestone": "M3"
+    },
+    "together": {
+      "title": "MIMO Together",
+      "desc": "Birgalikda tabriklash xonalari.",
+      "milestone": "M4"
+    },
+    "togetherRoom": {
+      "title": "Tabriklar lentasi",
+      "desc": "Barcha tabriklar, muallif va vaqt bilan.",
+      "milestone": "M4"
+    },
+    "togetherAlbum": {
+      "title": "Umumiy albom",
+      "desc": "Hamma qo'shgan foto va videolar.",
+      "milestone": "M4"
+    },
+    "togetherMembers": {
+      "title": "Ishtirokchilar",
+      "desc": "Taklif, ruxsat va maxfiylikni boshqarish.",
+      "milestone": "M4"
+    },
+    "chatList": {
+      "title": "Chatlar",
+      "desc": "Shaxsiy va guruh suhbatlaringiz.",
+      "milestone": "M4"
+    },
+    "chatRoom": {
+      "title": "Suhbat",
+      "desc": "Xabarlar, media va o'qilgan holati.",
+      "milestone": "M4"
+    },
+    "myOrders": {
+      "title": "Buyurtmalarim",
+      "desc": "Berilgan buyurtmalar va holatlari.",
+      "milestone": "M5"
+    },
+    "orderTracking": {
+      "title": "Buyurtmani kuzatish",
+      "desc": "Buyurtma holati va yetkazish vaqti.",
+      "milestone": "M5"
+    },
+    "qrAccess": {
+      "title": "Tabrikni ochish",
+      "desc": "QR havola orqali kirish. Kirish huquqi serverda tekshiriladi.",
+      "milestone": "M3"
+    },
+    "invite": {
+      "title": "Taklif",
+      "desc": "Birgalikda tabriklashga taklif.",
+      "milestone": "M4"
+    },
+    "shop": {
+      "title": "MIMO Shop",
+      "desc": "Gul, sovg'a qutilari, shirinliklar va boshqalar.",
+      "milestone": "M5"
+    },
+    "shopProfile": {
+      "title": "Do'kon profili",
+      "desc": "Mahsulotlar, yetkazish hududlari va sharhlar.",
+      "milestone": "M5"
+    },
+    "productDetail": {
+      "title": "Mahsulot",
+      "desc": "Rasm, narx, zaxira va tavsif.",
+      "milestone": "M5"
+    },
+    "cart": {
+      "title": "Savat",
+      "desc": "Tanlangan mahsulotlar.",
+      "milestone": "M5"
+    },
+    "checkout": {
+      "title": "Buyurtma berish",
+      "desc": "Manzil, yetkazish hududini tekshirish va to'lov (test rejimi).",
+      "milestone": "M5"
+    },
+    "partnerDashboard": {
+      "title": "Hamkor paneli",
+      "desc": "Buyurtmalar va savdo ko'rsatkichlari.",
+      "milestone": "M5"
+    },
+    "partnerLogin": {
+      "title": "Hamkor kirishi",
+      "desc": "Do'kon egalari va xodimlari uchun kirish.",
+      "milestone": "M5"
+    },
+    "partnerShop": {
+      "title": "Do'kon profili",
+      "desc": "Do'kon ma'lumotlari va logotipi.",
+      "milestone": "M5"
+    },
+    "partnerProducts": {
+      "title": "Mahsulotlar",
+      "desc": "Mahsulotlar ro'yxati va zaxira.",
+      "milestone": "M5"
+    },
+    "partnerProductNew": {
+      "title": "Yangi mahsulot",
+      "desc": "Mahsulot qo'shish.",
+      "milestone": "M5"
+    },
+    "partnerProductEdit": {
+      "title": "Mahsulotni tahrirlash",
+      "desc": "Narx, zaxira, rasmlar.",
+      "milestone": "M5"
+    },
+    "partnerOrders": {
+      "title": "Buyurtmalar",
+      "desc": "Qabul qilish, tayyorlash, yetkazish.",
+      "milestone": "M5"
+    },
+    "partnerOrderDetail": {
+      "title": "Buyurtma tafsiloti",
+      "desc": "Holatni o'zgartirish.",
+      "milestone": "M5"
+    },
+    "partnerDelivery": {
+      "title": "Yetkazish hududlari",
+      "desc": "Viloyat, shahar, tuman, narx va vaqt.",
+      "milestone": "M5"
+    },
+    "partnerReviews": {
+      "title": "Sharhlar",
+      "desc": "Mijoz sharhlari.",
+      "milestone": "M5"
+    },
+    "partnerStats": {
+      "title": "Statistika",
+      "desc": "Savdo statistikasi.",
+      "milestone": "M5"
+    },
+    "partnerStaff": {
+      "title": "Xodimlar",
+      "desc": "Do'kon xodimlarini boshqarish.",
+      "milestone": "M5"
+    },
+    "adminDashboard": {
+      "title": "Admin paneli",
+      "desc": "Platforma umumiy ko'rinishi.",
+      "milestone": "M6"
+    },
+    "adminShops": {
+      "title": "Do'konlarni tasdiqlash",
+      "desc": "Yangi do'konlarni ko'rib chiqish.",
+      "milestone": "M6"
+    },
+    "adminUsers": {
+      "title": "Foydalanuvchilar",
+      "desc": "Foydalanuvchilar va rollar.",
+      "milestone": "M6"
+    },
+    "adminProducts": {
+      "title": "Mahsulotlar",
+      "desc": "Mahsulotlar moderatsiyasi.",
+      "milestone": "M6"
+    },
+    "adminOrders": {
+      "title": "Buyurtmalar",
+      "desc": "Barcha buyurtmalar.",
+      "milestone": "M6"
+    },
+    "adminCategories": {
+      "title": "Kategoriyalar",
+      "desc": "Mahsulot kategoriyalari.",
+      "milestone": "M6"
+    },
+    "adminReports": {
+      "title": "Shikoyatlar",
+      "desc": "Foydalanuvchi shikoyatlari.",
+      "milestone": "M6"
+    },
+    "adminModeration": {
+      "title": "Moderatsiya",
+      "desc": "Kontent moderatsiyasi.",
+      "milestone": "M6"
+    },
+    "adminCommissions": {
+      "title": "Komissiyalar",
+      "desc": "Komissiya sozlamalari.",
+      "milestone": "M6"
+    },
+    "adminBanners": {
+      "title": "Bannerlar",
+      "desc": "Reklama va aksiya bannerlari.",
+      "milestone": "M6"
+    },
+    "adminSettings": {
+      "title": "Platforma sozlamalari",
+      "desc": "Narxlar va umumiy parametrlar.",
+      "milestone": "M6"
+    },
+    "adminAudit": {
+      "title": "Audit jurnali",
+      "desc": "Barcha muhim harakatlar tarixi.",
+      "milestone": "M6"
+    }
+  },
+  "placeholder": {
+    "badge": "Ishlab chiqilmoqda",
+    "planned": "Rejalashtirilgan bosqich",
+    "note": "Bu sahifa hozircha tayyor emas. Keyingi bosqichda to'liq ishga tushiriladi.",
+    "home": "Bosh sahifaga"
+  },
+  "forgot": {
+    "title": "Parolni tiklash",
+    "desc": "Emailingizni kiriting, tiklash havolasini yuboramiz.",
+    "email": "Email",
+    "send": "Havola yuborish",
+    "sending": "Yuborilmoqda…",
+    "sentTitle": "Xatni tekshiring",
+    "sentText": "Agar bu email bilan hisob mavjud bo'lsa, parolni tiklash havolasi yuborildi. Xat kelmasa, «Spam» papkasini ham ko'ring.",
+    "back": "Kirish sahifasiga qaytish",
+    "errors": {
+      "invalidEmail": "Email manzili noto'g'ri yozilgan.",
+      "tooMany": "Juda ko'p urinish. Birozdan keyin qayta urinib ko'ring.",
+      "network": "Internet bilan aloqa yo'q. Ulanishni tekshiring.",
+      "notConfigured": "Firebase sozlanmagan. .env.local faylini tekshiring.",
+      "generic": "Xatolik yuz berdi. Qayta urinib ko'ring."
+    }
+  },
+  "dashboard": {
+    "hello": "Salom",
+    "subtitle": "Bugun qaysi lahzani bezaymiz?",
+    "signOut": "Chiqish"
+  },
+  "auth": {
+    "loginTitle": "Hisobingizga kiring",
+    "registerTitle": "Hisob yarating",
+    "name": "Ismingiz",
+    "email": "Email",
+    "password": "Parol",
+    "passwordHint": "Kamida 8 ta belgi",
+    "loginButton": "Kirish",
+    "registerButton": "Ro'yxatdan o'tish",
+    "loading": "Kuting…",
+    "noAccount": "Hisobingiz yo'qmi?",
+    "haveAccount": "Hisobingiz bormi?",
+    "forgot": "Parolni unutdingizmi?",
+    "errors": {
+      "invalidEmail": "Email manzili noto'g'ri yozilgan.",
+      "weakPassword": "Parol juda oddiy. Kamida 8 ta belgi kiriting.",
+      "emailInUse": "Bu email bilan hisob allaqachon mavjud. Kirish sahifasiga o'ting.",
+      "wrongCredentials": "Email yoki parol noto'g'ri.",
+      "tooMany": "Juda ko'p urinish. Birozdan keyin qayta urinib ko'ring.",
+      "network": "Internet bilan aloqa yo'q. Ulanishni tekshiring.",
+      "notAllowed": "Email/parol bilan kirish Firebase'da yoqilmagan.",
+      "notConfigured": "Firebase sozlanmagan. .env.local faylini tekshiring.",
+      "generic": "Xatolik yuz berdi. Qayta urinib ko'ring."
+    }
+  },
+  "nav": {
+    "dashboard": "Kabinet",
+    "moments": "Sahifalar",
+    "together": "Together",
+    "chat": "Chat",
+    "shop": "Do'kon",
+    "orders": "Buyurtmalar",
+    "profile": "Profil",
+    "cart": "Savat",
+    "login": "Kirish",
+    "register": "Ro'yxatdan o'tish",
+    "products": "Mahsulotlar",
+    "delivery": "Yetkazish",
+    "reviews": "Sharhlar",
+    "stats": "Statistika",
+    "shops": "Do'konlar",
+    "users": "Foydalanuvchilar",
+    "categories": "Kategoriyalar",
+    "reports": "Shikoyatlar",
+    "moderation": "Moderatsiya",
+    "audit": "Audit",
+    "partner": "Hamkor",
+    "admin": "Admin"
+  }
+}

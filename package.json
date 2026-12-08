@@ -1,0 +1,25 @@
+{
+  "name": "mimo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "MIMO — Make Moments Matter",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "lint": "npm run lint -w apps/web",
+    "typecheck": "npm run typecheck -w packages/shared && npm run typecheck -w apps/web",
+    "test": "npm run test -w packages/shared",
+    "emulators": "firebase emulators:start --config firebase.json",
+    "check": "npm run lint && npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0"
+  }
+}

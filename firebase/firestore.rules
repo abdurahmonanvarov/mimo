@@ -1,0 +1,43 @@
+rules_version = '2';
+// M0 BAZAVIY QOIDALAR: hammasi sukut bo'yicha YOPIQ.
+// Har bir yangi kolleksiya M1+ da qoidalar va emulator testlari bilan ochiladi.
+// Eslatma: Admin SDK (server) bu qoidalarni chetlab o'tadi — serverda alohida avtorizatsiya shart.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    // Rollar faqat server o'rnatadigan custom claims'dan olinadi (klientga ishonilmaydi).
+    function hasRole(role) {
+      return signedIn() && request.auth.token.roles is list && role in request.auth.token.roles;
+    }
+    function isAdmin() { return hasRole('admin') || hasRole('super_admin'); }
+
+    // Foydalanuvchi o'z profilini o'qiydi/yangilaydi
+    match /userProfiles/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['displayName', 'avatarUrl', 'locale', 'updatedAt'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 80;
+      allow delete: if false;
+    }
+
+    // Rollar: faqat o'qish (o'zi), yozish faqat server (Admin SDK)
+    match /userRoles/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+
+    // Audit log: faqat adminlar o'qiydi, hech kim klientdan yozmaydi
+    match /auditLogs/{id} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // Boshqa hamma narsa yopiq
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

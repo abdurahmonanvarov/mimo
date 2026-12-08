@@ -1,0 +1,9 @@
+rules_version = '2';
+// M0: hammasi yopiq. Yuklash qoidalari (hajm, contentType) M2 da qo'shiladi.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

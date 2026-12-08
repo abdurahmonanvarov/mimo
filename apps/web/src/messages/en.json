@@ -1,0 +1,393 @@
+{
+  "brand": {
+    "name": "MIMO",
+    "tagline": "Make Moments Matter"
+  },
+  "home": {
+    "title": "Every moment matters",
+    "subtitle": "Create, share and send greetings, memories and gifts in one place.",
+    "cta": "Get started",
+    "status": "Project status",
+    "statusNote": "Milestone 0: the foundation is ready. The modules below will be launched in future milestones.",
+    "login": "Sign in"
+  },
+  "modules": {
+    "moments": {
+      "name": "MIMO Moments",
+      "desc": "Personal celebration pages with text, photos, videos and themes."
+    },
+    "together": {
+      "name": "MIMO Together",
+      "desc": "Let multiple people send greetings to one person together."
+    },
+    "chat": {
+      "name": "MIMO Chat",
+      "desc": "Private and group chats, separate from the greeting feed."
+    },
+    "qr": {
+      "name": "MIMO QR",
+      "desc": "Secure QR links: public, password-protected, invitation-only and private."
+    },
+    "shop": {
+      "name": "MIMO Shop",
+      "desc": "Flowers, gift boxes, sweets and more."
+    },
+    "partner": {
+      "name": "MIMO Partner",
+      "desc": "Product, order and delivery management for stores."
+    },
+    "admin": {
+      "name": "MIMO Admin",
+      "desc": "Approvals, moderation, reports and audit."
+    }
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "empty": "Nothing here yet"
+  },
+  "pages": {
+    "login": {
+      "title": "Sign in",
+      "desc": "Sign in to your account using email, phone or Google.",
+      "milestone": "M1"
+    },
+    "register": {
+      "title": "Create an account",
+      "desc": "Create a new account and prepare your first greeting.",
+      "milestone": "M1"
+    },
+    "forgotPassword": {
+      "title": "Reset password",
+      "desc": "Reset your password using your email address.",
+      "milestone": "M1"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "desc": "Your pages, greetings and orders in one place.",
+      "milestone": "M1"
+    },
+    "profile": {
+      "title": "Profile",
+      "desc": "Personal information: name, photo and language.",
+      "milestone": "M1"
+    },
+    "settings": {
+      "title": "Settings and privacy",
+      "desc": "Privacy, notifications and account deletion.",
+      "milestone": "M1"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "desc": "New greetings, messages and order updates.",
+      "milestone": "M4"
+    },
+    "integrations": {
+      "title": "Integrations",
+      "desc": "Google Drive connection (postponed to a later milestone).",
+      "milestone": "Later"
+    },
+    "moments": {
+      "title": "My celebration pages",
+      "desc": "A list of your birthday, wedding, anniversary and other celebration pages.",
+      "milestone": "M2"
+    },
+    "momentsNew": {
+      "title": "Create a new page",
+      "desc": "Create a page by choosing text, a theme and animations.",
+      "milestone": "M2"
+    },
+    "momentView": {
+      "title": "Celebration page",
+      "desc": "View and share the page.",
+      "milestone": "M2"
+    },
+    "momentEdit": {
+      "title": "Edit page",
+      "desc": "Change text, themes and settings.",
+      "milestone": "M2"
+    },
+    "momentMedia": {
+      "title": "Photos and videos",
+      "desc": "Upload and manage photos and videos.",
+      "milestone": "M2"
+    },
+    "momentQr": {
+      "title": "QR codes",
+      "desc": "Create and revoke secure QR links.",
+      "milestone": "M3"
+    },
+    "together": {
+      "title": "MIMO Together",
+      "desc": "Rooms for collaborative greetings.",
+      "milestone": "M4"
+    },
+    "togetherRoom": {
+      "title": "Greeting feed",
+      "desc": "All greetings with their authors and timestamps.",
+      "milestone": "M4"
+    },
+    "togetherAlbum": {
+      "title": "Shared album",
+      "desc": "Photos and videos added by all participants.",
+      "milestone": "M4"
+    },
+    "togetherMembers": {
+      "title": "Participants",
+      "desc": "Manage invitations, permissions and privacy.",
+      "milestone": "M4"
+    },
+    "chatList": {
+      "title": "Chats",
+      "desc": "Your private and group conversations.",
+      "milestone": "M4"
+    },
+    "chatRoom": {
+      "title": "Conversation",
+      "desc": "Messages, media and read status.",
+      "milestone": "M4"
+    },
+    "myOrders": {
+      "title": "My orders",
+      "desc": "Your placed orders and their statuses.",
+      "milestone": "M5"
+    },
+    "orderTracking": {
+      "title": "Track order",
+      "desc": "Order status and delivery time.",
+      "milestone": "M5"
+    },
+    "qrAccess": {
+      "title": "Open greeting",
+      "desc": "Access through a QR link. Access permissions are verified on the server.",
+      "milestone": "M3"
+    },
+    "invite": {
+      "title": "Invitation",
+      "desc": "An invitation to participate in a collaborative greeting.",
+      "milestone": "M4"
+    },
+    "shop": {
+      "title": "MIMO Shop",
+      "desc": "Flowers, gift boxes, sweets and more.",
+      "milestone": "M5"
+    },
+    "shopProfile": {
+      "title": "Store profile",
+      "desc": "Products, delivery areas and reviews.",
+      "milestone": "M5"
+    },
+    "productDetail": {
+      "title": "Product",
+      "desc": "Image, price, stock and description.",
+      "milestone": "M5"
+    },
+    "cart": {
+      "title": "Cart",
+      "desc": "Your selected products.",
+      "milestone": "M5"
+    },
+    "checkout": {
+      "title": "Checkout",
+      "desc": "Address, delivery area verification and payment (test mode).",
+      "milestone": "M5"
+    },
+    "partnerDashboard": {
+      "title": "Partner dashboard",
+      "desc": "Orders and sales performance.",
+      "milestone": "M5"
+    },
+    "partnerLogin": {
+      "title": "Partner sign in",
+      "desc": "Sign-in for store owners and staff.",
+      "milestone": "M5"
+    },
+    "partnerShop": {
+      "title": "Store profile",
+      "desc": "Store information and logo.",
+      "milestone": "M5"
+    },
+    "partnerProducts": {
+      "title": "Products",
+      "desc": "Product list and inventory.",
+      "milestone": "M5"
+    },
+    "partnerProductNew": {
+      "title": "New product",
+      "desc": "Add a product.",
+      "milestone": "M5"
+    },
+    "partnerProductEdit": {
+      "title": "Edit product",
+      "desc": "Price, inventory and images.",
+      "milestone": "M5"
+    },
+    "partnerOrders": {
+      "title": "Orders",
+      "desc": "Accept, prepare and deliver orders.",
+      "milestone": "M5"
+    },
+    "partnerOrderDetail": {
+      "title": "Order details",
+      "desc": "Change the order status.",
+      "milestone": "M5"
+    },
+    "partnerDelivery": {
+      "title": "Delivery areas",
+      "desc": "Region, city, district, delivery price and time.",
+      "milestone": "M5"
+    },
+    "partnerReviews": {
+      "title": "Reviews",
+      "desc": "Customer reviews.",
+      "milestone": "M5"
+    },
+    "partnerStats": {
+      "title": "Statistics",
+      "desc": "Sales statistics.",
+      "milestone": "M5"
+    },
+    "partnerStaff": {
+      "title": "Staff",
+      "desc": "Manage store employees.",
+      "milestone": "M5"
+    },
+    "adminDashboard": {
+      "title": "Admin dashboard",
+      "desc": "Platform overview.",
+      "milestone": "M6"
+    },
+    "adminShops": {
+      "title": "Store approvals",
+      "desc": "Review new stores.",
+      "milestone": "M6"
+    },
+    "adminUsers": {
+      "title": "Users",
+      "desc": "Users and their roles.",
+      "milestone": "M6"
+    },
+    "adminProducts": {
+      "title": "Products",
+      "desc": "Product moderation.",
+      "milestone": "M6"
+    },
+    "adminOrders": {
+      "title": "Orders",
+      "desc": "All orders.",
+      "milestone": "M6"
+    },
+    "adminCategories": {
+      "title": "Categories",
+      "desc": "Product categories.",
+      "milestone": "M6"
+    },
+    "adminReports": {
+      "title": "Reports",
+      "desc": "User reports and complaints.",
+      "milestone": "M6"
+    },
+    "adminModeration": {
+      "title": "Moderation",
+      "desc": "Content moderation.",
+      "milestone": "M6"
+    },
+    "adminCommissions": {
+      "title": "Commissions",
+      "desc": "Commission settings.",
+      "milestone": "M6"
+    },
+    "adminBanners": {
+      "title": "Banners",
+      "desc": "Advertisements and promotions.",
+      "milestone": "M6"
+    },
+    "adminSettings": {
+      "title": "Platform settings",
+      "desc": "Prices and general parameters.",
+      "milestone": "M6"
+    },
+    "adminAudit": {
+      "title": "Audit log",
+      "desc": "History of all important actions.",
+      "milestone": "M6"
+    }
+  },
+  "placeholder": {
+    "badge": "In development",
+    "planned": "Planned milestone",
+    "note": "This page is not ready yet. It will be fully launched in a future milestone.",
+    "home": "Back to home"
+  },
+  "forgot": {
+    "title": "Reset your password",
+    "desc": "Enter your email address and we'll send you a password reset link.",
+    "email": "Email",
+    "send": "Send reset link",
+    "sending": "Sending…",
+    "sentTitle": "Check your inbox",
+    "sentText": "If an account exists with this email address, a password reset link has been sent. If you don't receive the email, also check your Spam folder.",
+    "back": "Back to sign in",
+    "errors": {
+      "invalidEmail": "The email address is invalid.",
+      "tooMany": "Too many attempts. Please try again later.",
+      "network": "No internet connection. Please check your connection.",
+      "notConfigured": "Firebase is not configured. Check your .env.local file.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "dashboard": {
+    "hello": "Hello",
+    "subtitle": "Which moment shall we make special today?",
+    "signOut": "Sign out"
+  },
+  "auth": {
+    "loginTitle": "Sign in to your account",
+    "registerTitle": "Create an account",
+    "name": "Your name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "loginButton": "Sign in",
+    "registerButton": "Sign up",
+    "loading": "Please wait…",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "forgot": "Forgot your password?",
+    "errors": {
+      "invalidEmail": "The email address is invalid.",
+      "weakPassword": "The password is too weak. Enter at least 8 characters.",
+      "emailInUse": "An account with this email already exists. Please sign in.",
+      "wrongCredentials": "Incorrect email or password.",
+      "tooMany": "Too many attempts. Please try again later.",
+      "network": "No internet connection. Please check your connection.",
+      "notAllowed": "Email/password sign-in is not enabled in Firebase.",
+      "notConfigured": "Firebase is not configured. Check your .env.local file.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "moments": "Pages",
+    "together": "Together",
+    "chat": "Chat",
+    "shop": "Shop",
+    "orders": "Orders",
+    "profile": "Profile",
+    "cart": "Cart",
+    "login": "Sign in",
+    "register": "Sign up",
+    "products": "Products",
+    "delivery": "Delivery",
+    "reviews": "Reviews",
+    "stats": "Statistics",
+    "shops": "Stores",
+    "users": "Users",
+    "categories": "Categories",
+    "reports": "Reports",
+    "moderation": "Moderation",
+    "audit": "Audit",
+    "partner": "Partner",
+    "admin": "Admin"
+  }
+}
