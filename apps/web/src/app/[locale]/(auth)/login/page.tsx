@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { AuthForm } from "@/features/auth/auth-form";
+import { LoginForm } from "@/features/auth/login-form";
 import { getDictionary, isLocale } from "@/lib/i18n";
 
 export default async function Page({
@@ -12,7 +12,7 @@ export default async function Page({
   const t = await getDictionary(locale);
   return (
     <main className="container py-10 md:py-16">
-      <AuthForm mode="login" locale={locale} t={t.auth} />
+      <LoginForm locale={locale} t={t.auth} />
     </main>
   );
 }
