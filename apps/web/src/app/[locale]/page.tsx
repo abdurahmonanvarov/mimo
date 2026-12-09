@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
+import {
+  HeaderAuthLink,
+  HomeAuthButtons,
+} from "@/features/auth/home-auth-buttons";
 import { getDictionary, isLocale } from "@/lib/i18n";
 
 const MODULE_KEYS = [
@@ -27,17 +30,24 @@ export default async function HomePage({
   const t = await getDictionary(locale);
 
   return (
-    <main className="container py-8 md:py-12">
+    <main className="container py-6 md:py-12">
       {/* Navbar */}
-      <nav className="mb-12 flex items-center justify-between">
+      <nav className="mb-12 flex items-center justify-between gap-3">
         <Link
           href={`/${locale}`}
-          className="font-display text-2xl font-bold text-primary"
+          className="bg-gradient-to-r from-primary via-indigo-500 to-violet-600 bg-clip-text font-display text-2xl font-extrabold tracking-wider text-transparent"
         >
           MIMO
         </Link>
 
-        <LanguageSwitcher current={locale} />
+        <div className="flex items-center gap-2.5">
+          <HeaderAuthLink
+            locale={locale}
+            cabinetLabel={t.nav.dashboard}
+            loginLabel={t.home.login}
+          />
+          <LanguageSwitcher current={locale} />
+        </div>
       </nav>
 
       {/* Hero section */}
@@ -52,15 +62,13 @@ export default async function HomePage({
 
         <p className="mt-5 text-lg text-muted-foreground">{t.home.subtitle}</p>
 
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Button size="lg" asChild>
-            <Link href={`/${locale}/register`}>{t.home.cta}</Link>
-          </Button>
-
-          <Button size="lg" variant="outline" asChild>
-            <Link href={`/${locale}/login`}>{t.home.login}</Link>
-          </Button>
-        </div>
+        <HomeAuthButtons
+          locale={locale}
+          startLabel={t.home.cta}
+          loginLabel={t.home.login}
+          openLabel={t.nav.dashboard}
+          signOutLabel={t.dashboard.signOut}
+        />
       </header>
 
       {/* Modules */}
