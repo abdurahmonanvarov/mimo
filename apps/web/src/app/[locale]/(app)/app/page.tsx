@@ -36,7 +36,7 @@ export default async function HomePage({
           locale={locale}
           startLabel={t.home.cta}
           loginLabel={t.home.login}
-          openLabel={t.dashboard.open}
+          openLabel={t.dashboard.hello}
           signOutLabel={t.dashboard.signOut}
         />
       </header>
