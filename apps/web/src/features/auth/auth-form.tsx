@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FirebaseError } from "firebase/app";
@@ -13,10 +13,25 @@ import { doc, serverTimestamp, setDoc } from "firebase/firestore";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Toast } from "@/components/ui/toast";
 import { getFirebaseServices } from "@/lib/firebase/client";
 import type { Dictionary } from "@/lib/i18n";
+import { useAuthUser } from "./use-auth-user";
 
 type AuthText = Dictionary["auth"];
+
+const WRONG_CREDENTIAL_CODES = [
+  "auth/invalid-credential",
+  "auth/wrong-password",
+  "auth/user-not-found",
+];
+
+function isWrongCredentials(e: unknown): boolean {
+  return e instanceof FirebaseError && WRONG_CREDENTIAL_CODES.includes(e.code);
+}
+
+/** Parolni tiklash sahifasiga email'ni URL'siz, vaqtinchalik uzatish uchun kalit */
+export const RESET_EMAIL_KEY = "mimo:resetEmail";
 
 function errorMessage(e: unknown, t: AuthText["errors"]): string {
   if (e instanceof FirebaseError) {
@@ -54,12 +69,21 @@ export function AuthForm({
   t: AuthText;
 }) {
   const router = useRouter();
+  const { user: currentUser, loading: authLoading } = useAuthUser();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [showForgot, setShowForgot] = useState(false);
   const [loading, setLoading] = useState(false);
   const isRegister = mode === "register";
+  const closeToast = useCallback(() => setError(null), []);
+
+  // Allaqachon kirgan bo'lsa, formani ko'rsatmasdan uy sahifasiga o'tkazamiz
+  useEffect(() => {
+    if (!authLoading && currentUser && !loading)
+      router.replace(`/${locale}/app`);
+  }, [authLoading, currentUser, loading, locale, router]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -88,14 +112,26 @@ export function AuthForm({
       }
       router.replace(`/${locale}/app`);
     } catch (err) {
-      console.error(err);
-      setError(errorMessage(err, t.errors));
+      // Login'da parol (yoki email) xato bo'lsa, "Parolni unutdingizmi?" havolasi ajralib ko'rinadi
+      if (!isRegister && isWrongCredentials(err)) setShowForgot(true);
+      const message = errorMessage(err, t.errors);
+      if (message === t.errors.generic) console.error(err); // faqat kutilmagan xatolar logga yoziladi
+      setError(message);
       setLoading(false);
+    }
+  }
+
+  function rememberEmail() {
+    try {
+      sessionStorage.setItem(RESET_EMAIL_KEY, email.trim());
+    } catch {
+      /* sessionStorage mavjud bo'lmasa, email avtomatik to'ldirilmaydi */
     }
   }
 
   return (
     <Card className="mx-auto max-w-md">
+      <Toast message={error} onClose={closeToast} />
       <CardTitle className="text-2xl">
         {isRegister ? t.registerTitle : t.loginTitle}
       </CardTitle>
@@ -147,43 +183,43 @@ export function AuthForm({
               {t.passwordHint}
             </p>
           )}
+          {!isRegister && (
+            <p
+              className={
+                showForgot
+                  ? "mt-3 rounded-md bg-muted p-3 text-sm"
+                  : "mt-2 text-sm"
+              }
+            >
+              <Link
+                href={`/${locale}/forgot-password${showForgot ? "?reason=wrong-password" : ""}`}
+                onClick={rememberEmail}
+                className={
+                  showForgot
+                    ? "font-semibold text-primary hover:underline"
+                    : "text-primary hover:underline"
+                }
+              >
+                {t.forgot}
+              </Link>
+            </p>
+          )}
         </div>
-
-        {error && (
-          <p
-            role="alert"
-            className="rounded-md bg-muted p-3 text-sm text-destructive"
-          >
-            {error}
-          </p>
-        )}
 
         <Button type="submit" className="w-full" disabled={loading}>
           {loading ? t.loading : isRegister ? t.registerButton : t.loginButton}
         </Button>
       </form>
 
-      <div className="mt-5 space-y-1 text-center text-sm text-muted-foreground">
-        {!isRegister && (
-          <p>
-            <Link
-              href={`/${locale}/forgot-password`}
-              className="text-primary hover:underline"
-            >
-              {t.forgot}
-            </Link>
-          </p>
-        )}
-        <p>
-          {isRegister ? t.haveAccount : t.noAccount}{" "}
-          <Link
-            href={`/${locale}/${isRegister ? "login" : "register"}`}
-            className="font-medium text-primary hover:underline"
-          >
-            {isRegister ? t.loginButton : t.registerButton}
-          </Link>
-        </p>
-      </div>
+      <p className="mt-5 text-center text-sm text-muted-foreground">
+        {isRegister ? t.haveAccount : t.noAccount}{" "}
+        <Link
+          href={`/${locale}/${isRegister ? "login" : "register"}`}
+          className="font-medium text-primary hover:underline"
+        >
+          {isRegister ? t.loginButton : t.registerButton}
+        </Link>
+      </p>
     </Card>
   );
 }

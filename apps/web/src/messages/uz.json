@@ -319,6 +319,29 @@
     "note": "Bu sahifa hozircha tayyor emas. Keyingi bosqichda to'liq ishga tushiriladi.",
     "home": "Bosh sahifaga"
   },
+  "reset": {
+    "title": "Yangi parol o'rnating",
+    "account": "Hisob:",
+    "newPassword": "Yangi parol",
+    "confirmPassword": "Parolni takrorlang",
+    "hint": "Kamida 8 ta belgi",
+    "submit": "Parolni o'zgartirish",
+    "saving": "Saqlanmoqda…",
+    "checking": "Havola tekshirilmoqda…",
+    "successTitle": "Parol o'zgartirildi",
+    "successText": "Endi yangi parol bilan kirishingiz mumkin.",
+    "goLogin": "Kirish sahifasiga o'tish",
+    "invalidTitle": "Havola yaroqsiz",
+    "requestNew": "Yangi havola so'rash",
+    "errors": {
+      "invalidCode": "Kod noto'g'ri yoki muddati o'tgan. Yangi havola so'rang.",
+      "mismatch": "Parollar bir xil emas.",
+      "weak": "Parol juda oddiy. Kamida 8 ta belgi kiriting.",
+      "network": "Internet bilan aloqa yo'q. Ulanishni tekshiring.",
+      "notConfigured": "Firebase sozlanmagan. .env.local faylini tekshiring.",
+      "generic": "Xatolik yuz berdi. Qayta urinib ko'ring."
+    }
+  },
   "forgot": {
     "title": "Parolni tiklash",
     "desc": "Emailingizni kiriting, tiklash havolasini yuboramiz.",
@@ -328,6 +351,7 @@
     "sentTitle": "Xatni tekshiring",
     "sentText": "Agar bu email bilan hisob mavjud bo'lsa, parolni tiklash havolasi yuborildi. Xat kelmasa, «Spam» papkasini ham ko'ring.",
     "back": "Kirish sahifasiga qaytish",
+    "wrongPasswordNotice": "Parol noto'g'ri bo'lishi mumkin. Yangi parol o'rnatish uchun emailingizga havola yuboramiz.",
     "errors": {
       "invalidEmail": "Email manzili noto'g'ri yozilgan.",
       "tooMany": "Juda ko'p urinish. Birozdan keyin qayta urinib ko'ring.",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { FirebaseError } from "firebase/app";
 import { sendPasswordResetEmail } from "firebase/auth";
@@ -9,14 +9,36 @@ import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { getFirebaseServices } from "@/lib/firebase/client";
 import type { Dictionary } from "@/lib/i18n";
+import { RESET_EMAIL_KEY } from "./auth-form";
 
 type Text = Dictionary["forgot"];
 
-export function ForgotPasswordForm({ locale, t }: { locale: string; t: Text }) {
+export function ForgotPasswordForm({
+  locale,
+  t,
+  wrongPassword = false,
+}: {
+  locale: string;
+  t: Text;
+  wrongPassword?: boolean;
+}) {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  // Login sahifasidan kelgan bo'lsa, email avtomatik to'ldiriladi
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(RESET_EMAIL_KEY);
+      if (saved) {
+        setEmail(saved);
+        sessionStorage.removeItem(RESET_EMAIL_KEY);
+      }
+    } catch {
+      /* e'tibor bermaymiz */
+    }
+  }, []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -27,7 +49,6 @@ export function ForgotPasswordForm({ locale, t }: { locale: string; t: Text }) {
       await sendPasswordResetEmail(auth, email.trim());
       setSent(true);
     } catch (err) {
-      console.error(err);
       if (err instanceof FirebaseError) {
         switch (err.code) {
           case "auth/user-not-found":
@@ -43,6 +64,7 @@ export function ForgotPasswordForm({ locale, t }: { locale: string; t: Text }) {
             setError(t.errors.network);
             break;
           default:
+            console.error(err);
             setError(t.errors.generic);
         }
       } else if (
@@ -51,6 +73,7 @@ export function ForgotPasswordForm({ locale, t }: { locale: string; t: Text }) {
       ) {
         setError(t.errors.notConfigured);
       } else {
+        console.error(err);
         setError(t.errors.generic);
       }
     } finally {
@@ -69,6 +92,11 @@ export function ForgotPasswordForm({ locale, t }: { locale: string; t: Text }) {
         <>
           <CardTitle className="text-2xl">{t.title}</CardTitle>
           <CardDescription>{t.desc}</CardDescription>
+          {wrongPassword && (
+            <p role="status" className="mt-4 rounded-md bg-muted p-3 text-sm">
+              {t.wrongPasswordNotice}
+            </p>
+          )}
           <form onSubmit={onSubmit} className="mt-6 space-y-4">
             <div>
               <label htmlFor="email" className="mb-1 block text-sm font-medium">
