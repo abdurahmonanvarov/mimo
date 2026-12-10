@@ -1,6 +1,13 @@
-import { PagePlaceholder } from "@/components/page-placeholder";
+import { notFound } from "next/navigation";
+import { GreetingPagesManager } from "@/features/moments/greeting-pages-manager";
+import { isLocale } from "@/lib/i18n";
 
-export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   const { locale } = await params;
-  return <PagePlaceholder locale={locale} pageKey="moments" />;
+  if (!isLocale(locale)) notFound();
+  return <GreetingPagesManager locale={locale} />;
 }

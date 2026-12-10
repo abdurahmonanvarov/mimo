@@ -1,6 +1,13 @@
-import { PagePlaceholder } from "@/components/page-placeholder";
+import { notFound } from "next/navigation";
+import { PartnerShopForm } from "@/features/partner/shop-form";
+import { isLocale } from "@/lib/i18n";
 
-export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   const { locale } = await params;
-  return <PagePlaceholder locale={locale} pageKey="partnerShop" />;
+  if (!isLocale(locale)) notFound();
+  return <PartnerShopForm locale={locale} />;
 }
