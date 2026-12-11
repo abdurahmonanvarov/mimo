@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
+import { ProductMediaPreview } from "@/components/ui/product-media-preview";
 import { useAuthUser } from "@/features/auth/use-auth-user";
 import {
   mimoStore,
@@ -22,13 +23,24 @@ export function ShopCatalog({ locale }: { locale: string }) {
   const [search, setSearch] = useState("");
   const [cartOpen, setCartOpen] = useState(false);
 
-  // Buyurtma formasi maydonlari
   const [buyerName, setBuyerName] = useState("");
   const [buyerPhone, setBuyerPhone] = useState("");
   const [buyerAddress, setBuyerAddress] = useState("");
   const [note, setNote] = useState("");
   const [selectedQrId, setSelectedQrId] = useState("");
   const [lastCreatedOrders, setLastCreatedOrders] = useState<LocalOrder[]>([]);
+
+  // Xaridor profili ma'lumotlarini avtomatik to'ldirish
+  useEffect(() => {
+    if (!user) return;
+    const profile = mimoStore.getProfile(
+      user.uid,
+      user.displayName || user.email || "",
+    );
+    if (!buyerName && profile.displayName) setBuyerName(profile.displayName);
+    if (!buyerPhone && profile.phone) setBuyerPhone(profile.phone);
+    if (!buyerAddress && profile.address) setBuyerAddress(profile.address);
+  }, [user, buyerName, buyerPhone, buyerAddress]);
 
   const shopNames = useMemo(() => {
     const names = new Set<string>();
@@ -66,7 +78,6 @@ export function ShopCatalog({ locale }: { locale: string }) {
     e.preventDefault();
     if (!user || cart.length === 0) return;
 
-    // Savatchadagi mahsulotlarni do'konlar bo'yicha guruhlaymiz
     const byShop = new Map<string, typeof cart>();
     for (const item of cart) {
       const list = byShop.get(item.shopId) ?? [];
@@ -94,7 +105,7 @@ export function ShopCatalog({ locale }: { locale: string }) {
         attachedPageId: attachedPage?.id,
         attachedPageTitle: attachedPage?.title,
         shopId,
-        shopName: items[0]?.shopName || "",
+        shopName: items[0]!.shopName,
         shopEmail: shop?.email || "",
         items: items.map((i) => ({
           productId: i.productId,
@@ -141,29 +152,31 @@ export function ShopCatalog({ locale }: { locale: string }) {
 
   return (
     <main className="container py-8 md:py-12">
-      {/* YUQORI PANEL: SARLAVHA + SAVATCHA TUGMASI */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-bold md:text-4xl">
             🛍️ MIMO Do‘kon
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Barcha do‘konlarning mahsulotlari — magazin nomi bo‘yicha saralang
-            va savatchaga qo‘shing.
+            Mahsulot rasmlari va Instagram videolari bilan tanishing, magazin
+            nomi bo‘yicha saralang.
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <Button variant="outline" asChild>
             <Link href={`/${locale}/app/moments`}>🎁 Sahifalar (QR)</Link>
           </Button>
-          <Button onClick={() => setCartOpen(true)} className="relative">
+          <Button variant="outline" asChild>
+            <Link href={`/${locale}/app/orders`}>📦 Buyurtmalarim</Link>
+          </Button>
+          <Button onClick={() => setCartOpen(true)}>
             🛒 Savatcha ({totalCartItems})
           </Button>
         </div>
       </div>
 
-      {/* MAGAZIN NOMI BO'YICHA FILTR VA QIDIRUV */}
+      {/* MAGAZIN NOMI BO'YICHA FILTR */}
       <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center">
         <div className="flex-1">
           <input
@@ -223,23 +236,20 @@ export function ShopCatalog({ locale }: { locale: string }) {
         ))}
       </div>
 
-      {/* MAHSULOTLAR RO'YXATI */}
+      {/* MAHSULOTLAR VITRINASI (RASM + VIDEO + INSTAGRAM) */}
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {filteredProducts.map((p) => {
           const inCart = cart.find((c) => c.productId === p.id);
           return (
             <Card key={p.id} className="flex flex-col justify-between">
               <div>
-                <div className="mb-3 flex h-44 items-center justify-center overflow-hidden rounded-xl bg-muted/50">
-                  {p.imageUrl ? (
-                    <img
-                      src={p.imageUrl}
-                      alt={p.title}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <span className="text-4xl">🎁</span>
-                  )}
+                <div className="mb-3">
+                  <ProductMediaPreview
+                    url={p.imageUrl}
+                    mediaType={p.mediaType}
+                    alt={p.title}
+                    heightClass="h-52"
+                  />
                 </div>
 
                 <div className="flex items-center justify-between gap-2">
@@ -317,7 +327,7 @@ export function ShopCatalog({ locale }: { locale: string }) {
         })}
       </div>
 
-      {/* SAVATCHA VA BUYURTMA MODALI */}
+      {/* SAVATCHA MODALI */}
       {cartOpen && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-sm">
           <div className="flex h-full w-full max-w-lg flex-col bg-background p-6 shadow-2xl">
@@ -338,15 +348,14 @@ export function ShopCatalog({ locale }: { locale: string }) {
             </div>
 
             <div className="flex-1 overflow-y-auto py-4">
-              {/* BUYURTMA YUBORILGANDAN KEYIN DO'KON EMAILIGA XAT YUBORISH */}
               {lastCreatedOrders.length > 0 && (
                 <div className="mb-6 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4">
                   <p className="font-semibold text-emerald-800">
                     ✓ Buyurtmangiz muvaffaqiyatli rasmiylashtirildi!
                   </p>
                   <p className="mt-1 text-xs text-emerald-700">
-                    Sotuvchi kabinetiga yuborildi. Shuningdek, do‘kon emailiga
-                    ma'lumotlarni bir tugma bilan yuboring:
+                    Sotuvchi kabinetiga yuborildi. Do‘kon emailiga ham
+                    yuborishingiz mumkin:
                   </p>
                   <div className="mt-3 space-y-2">
                     {lastCreatedOrders.map((ord) => (
@@ -435,7 +444,6 @@ export function ShopCatalog({ locale }: { locale: string }) {
                     ))}
                   </div>
 
-                  {/* BUYURTMA MA'LUMOTLARI FORMASI */}
                   <form onSubmit={handlePlaceOrder} className="mt-6 space-y-3">
                     <h3 className="font-semibold">
                       Yetkazib berish va aloqa ma'lumotlari
@@ -465,7 +473,6 @@ export function ShopCatalog({ locale }: { locale: string }) {
                       className="w-full rounded-xl border border-input bg-background px-3.5 py-2 text-sm"
                     />
 
-                    {/* SAQLANGAN QR TABRIK SAHIFASINI BIRIKTIRISH */}
                     {userQrPages.length > 0 && (
                       <div>
                         <label className="mb-1 block text-xs font-medium text-muted-foreground">

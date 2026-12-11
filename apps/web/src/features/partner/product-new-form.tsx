@@ -5,6 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
+import {
+  detectProductMediaType,
+  ProductMediaPreview,
+} from "@/components/ui/product-media-preview";
 import { useAuthUser } from "@/features/auth/use-auth-user";
 import { mimoStore } from "@/lib/storage/mimo-store";
 
@@ -16,7 +20,11 @@ export function PartnerNewProductForm({ locale }: { locale: string }) {
   const [price, setPrice] = useState("");
   const [stock, setStock] = useState("10");
   const [category, setCategory] = useState("Sovg‘alar");
-  const [imageUrl, setImageUrl] = useState("");
+  const [mediaUrl, setMediaUrl] = useState("");
+  const [mediaType, setMediaType] = useState<
+    "image" | "video" | "instagram" | undefined
+  >(undefined);
+  const [fileError, setFileError] = useState("");
   const [description, setDescription] = useState("");
 
   if (loading) {
@@ -52,9 +60,41 @@ export function PartnerNewProductForm({ locale }: { locale: string }) {
     );
   }
 
+  function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    setFileError("");
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > 3 * 1024 * 1024) {
+      setFileError(
+        "Fayl hajmi 3 MB dan kichik bo‘lishi kerak (kattaroq video uchun Instagram havolasini kiriting).",
+      );
+      return;
+    }
+
+    const isVideo = file.type.startsWith("video/");
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setMediaUrl(reader.result);
+        setMediaType(isVideo ? "video" : "image");
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function handleUrlChange(val: string) {
+    setFileError("");
+    setMediaUrl(val);
+    const detected = detectProductMediaType(val);
+    setMediaType(detected === "none" ? undefined : detected);
+  }
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!shop || !title.trim()) return;
+
+    const detected = detectProductMediaType(mediaUrl, mediaType);
 
     mimoStore.addProduct({
       shopId: shop.id,
@@ -63,7 +103,8 @@ export function PartnerNewProductForm({ locale }: { locale: string }) {
       price: Math.max(0, Number(price) || 0),
       stock: Math.max(1, Number(stock) || 1),
       category: category.trim() || "Sovg‘alar",
-      imageUrl: imageUrl.trim(),
+      imageUrl: mediaUrl.trim(),
+      mediaType: detected === "none" ? undefined : detected,
       description: description.trim(),
     });
 
@@ -133,32 +174,93 @@ export function PartnerNewProductForm({ locale }: { locale: string }) {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1.5 block text-sm font-medium">
-                Kategoriya
-              </label>
-              <input
-                type="text"
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                placeholder="Sovg‘alar / Gullar"
-                className="w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none focus:border-primary"
-              />
+          <div>
+            <label className="mb-1.5 block text-sm font-medium">
+              Kategoriya
+            </label>
+            <input
+              type="text"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              placeholder="Sovg‘alar / Gullar / Shirinliklar"
+              className="w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none focus:border-primary"
+            />
+          </div>
+
+          {/* RASM YOKI VIDEO YUKLASH (QURILMADAN + INSTAGRAM URL) */}
+          <div className="rounded-2xl border border-dashed border-primary/35 bg-primary/5 p-4">
+            <p className="text-sm font-semibold">
+              📸 Mahsulot rasmi yoki videosi (Instagram / Qurilmadan)
+            </p>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              Kompyuter/telefondan rasm yoki video tanlang yoxud Instagram
+              Reel/Post havolasini joylang.
+            </p>
+
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-medium">
+                  1. Qurilmadan rasm / video yuklash:
+                </label>
+                <input
+                  type="file"
+                  accept="image/*,video/*"
+                  onChange={handleFileUpload}
+                  className="w-full rounded-xl border border-input bg-background px-3 py-1.5 text-xs"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-medium">
+                  2. Instagram video yoki rasm URL:
+                </label>
+                <input
+                  type="url"
+                  value={mediaUrl.startsWith("data:") ? "" : mediaUrl}
+                  onChange={(e) => handleUrlChange(e.target.value)}
+                  placeholder="https://www.instagram.com/reel/..."
+                  className="w-full rounded-xl border border-input bg-background px-3 py-2 text-xs outline-none focus:border-primary"
+                />
+              </div>
             </div>
 
-            <div>
-              <label className="mb-1.5 block text-sm font-medium">
-                Rasm havolasi (ixtiyoriy URL)
-              </label>
-              <input
-                type="url"
-                value={imageUrl}
-                onChange={(e) => setImageUrl(e.target.value)}
-                placeholder="https://..."
-                className="w-full rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none focus:border-primary"
-              />
-            </div>
+            {fileError && (
+              <p className="mt-2 text-xs font-medium text-destructive">
+                {fileError}
+              </p>
+            )}
+
+            {mediaUrl && (
+              <div className="mt-3">
+                <div className="mb-1 flex items-center justify-between text-xs">
+                  <span className="font-medium text-emerald-700">
+                    ✓ Tanlangan media ko‘rinishi (
+                    {mediaType === "instagram"
+                      ? "Instagram video"
+                      : mediaType === "video"
+                        ? "Video"
+                        : "Rasm"}
+                    ):
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMediaUrl("");
+                      setMediaType(undefined);
+                    }}
+                    className="text-destructive hover:underline"
+                  >
+                    Tozalash
+                  </button>
+                </div>
+                <ProductMediaPreview
+                  url={mediaUrl}
+                  mediaType={mediaType}
+                  alt={title || "Mahsulot"}
+                  heightClass="h-48"
+                />
+              </div>
+            )}
           </div>
 
           <div>
