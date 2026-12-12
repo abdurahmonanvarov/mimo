@@ -1,6 +1,5 @@
-import { PagePlaceholder } from "@/components/page-placeholder";
+import { SuperAdminShopsManager } from "@/features/admin/super-admin-shops";
 
-export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  return <PagePlaceholder locale={locale} pageKey="adminShops" />;
+export default function Page() {
+  return <SuperAdminShopsManager />;
 }

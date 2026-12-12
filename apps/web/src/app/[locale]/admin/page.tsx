@@ -1,6 +1,5 @@
-import { PagePlaceholder } from "@/components/page-placeholder";
+import { SuperAdminOverview } from "@/features/admin/super-admin-overview";
 
-export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  return <PagePlaceholder locale={locale} pageKey="adminDashboard" />;
+export default function Page() {
+  return <SuperAdminOverview />;
 }

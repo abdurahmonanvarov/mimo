@@ -9,6 +9,7 @@ import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { getFirebaseServices } from "@/lib/firebase/client";
 import type { Dictionary } from "@/lib/i18n";
 import {
+  isSuperAdminEmail,
   mimoStore,
   useMimoStoreTick,
   type AppCabinetRole,
@@ -48,6 +49,11 @@ export function DashboardHome({
       setRole(null);
       return;
     }
+    mimoStore.syncUserDirectory({
+      uid: user.uid,
+      email: user.email,
+      displayName: user.displayName,
+    });
     setRole(mimoStore.getUserRole(user.uid));
   }, [user, loading]);
 
@@ -59,6 +65,7 @@ export function DashboardHome({
   }, [confirmSignOut]);
 
   const name = user?.displayName || user?.email || "";
+  const isSuperAdmin = isSuperAdminEmail(user?.email);
 
   async function handleConfirmSignOut() {
     await signOut(getFirebaseServices().auth);
@@ -100,7 +107,7 @@ export function DashboardHome({
 
   return (
     <main className="container py-8 md:py-12">
-      {/* ROL ALMASHTIRISH PANELI */}
+      {/* ROL ALMASHTIRISH VA SUPER ADMIN PANELI */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/20 bg-primary/5 p-3.5">
         <div className="flex items-center gap-2 text-sm">
           <span className="font-medium text-muted-foreground">Joriy rol:</span>
@@ -110,6 +117,15 @@ export function DashboardHome({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {isSuperAdmin && (
+            <Button
+              size="sm"
+              className="bg-amber-500 text-white hover:bg-amber-600"
+              asChild
+            >
+              <Link href={`/${locale}/admin`}>👑 Super Admin</Link>
+            </Button>
+          )}
           <Button
             size="sm"
             variant="outline"
